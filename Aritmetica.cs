@@ -11,7 +11,15 @@ namespace Calculos
     /// </summary>
     internal class Aritmetica
     {
-        
+        /// <summary>
+        /// Tipo de conversão de temperatura a executar.
+        /// </summary>
+        public enum ConversaoTemperatura
+        {
+                    Nulo=0,
+            CelsiusFahrnheit,
+            FahrnheitCelsius
+        }
         /// <summary>
         /// Operação soma.
         /// </summary>
@@ -29,5 +37,19 @@ namespace Calculos
         {
             return x - y;
         }
+
+        public double ConverterTemperatura(ConversaoTemperatura conversao, double temperatura)
+        {
+            if(conversao==ConversaoTemperatura.CelsiusFahrnheit)
+            {
+                return (temperatura*1.8000+32);
+            }
+            else if (conversao==ConversaoTemperatura.FahrnheitCelsius)
+            {
+                return ((temperatura-32)/1.8000);
+            }
+            return -1;
+        }
+
     }
 }
